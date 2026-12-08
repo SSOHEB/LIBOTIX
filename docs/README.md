@@ -18,6 +18,7 @@ Read [R1 governing decisions](RECONCILED_BASELINE_R1.md) first. It supersedes co
 
 ## Artifact navigation
 
+- [Secrets management](SECRETS_MANAGEMENT.md): Q01 credential handling, publication safeguards and remaining qualification limits.
 - `../reference/api/contracts/` and `../reference/api/schemas/`: authoritative R1 wire contracts; original embedded examples may be historical. `../reference/api/docs/` contains the original traceability mappings and access matrix.
 - `../reference/ai/prompts/`: proposed role prompts; read R1 for controlling semantics. Evaluation authoring records, labels, splits and fixture qualification records are in the separate evaluator-private bundle, not this repo.
 - `../reference/infrastructure/policy/`: proposed pilot envelope, network allowlist and capacity calculations; qualification pending.

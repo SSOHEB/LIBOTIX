@@ -1,0 +1,3 @@
+#!/bin/sh
+# Optional local hook: detects limited indicators in the staged text diff only.
+exec python scripts/secret_indicator_scan.py staged
