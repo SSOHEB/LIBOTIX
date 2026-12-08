@@ -1,0 +1,23 @@
+name: Q04 trusted runner smoke (draft)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 7c45e55f4b2970270301e4fca3fed39ffc752112
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Report runner and validate trusted contract JSON syntax
+        shell: bash
+        run: |
+          set -eu
+          python3 --version
+          python3 -I -B -m json.tool reference/api/schemas/ai-gateway.json > /dev/null
+          python3 -I -B -m json.tool reference/api/schemas/domain-contracts.json > /dev/null
+          printf '%s\n' 'PASS: trusted contract JSON syntax'
