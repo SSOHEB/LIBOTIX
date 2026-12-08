@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "libotix-execution-supervisor-foundation"
+version = "0.1.0"
+description = "Disabled LIBOTIX execution supervisor foundation"
+requires-python = ">=3.12,<3.15"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+libotix-supervisor = "libotix_supervisor.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["libotix_supervisor*"]
