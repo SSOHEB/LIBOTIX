@@ -4,12 +4,12 @@ Last recorded baseline: 2026-12-07 (owner-supplied repository inventory and subs
 
 ## 1. Current state
 
-- Current phase: **0 — Context preparation** (exit PASS, owner-approved on 2026-12-08); Phase 1 qualification is the next authorized stage and has not started.
-- Active package: none. P00 is DONE under the owner's Phase 0 closure decision; no application coding task is authorized by this record.
-- Next authorized stage: Phase 1 qualification. The owner selects the specific bounded qualification task before work begins.
-- Last checked Git state: `main` at `8e91af9`, with uncommitted preparation changes; GitHub reports `SSOHEB/LIBOTIX` PUBLIC. No fetch, commit or push was performed for this closure.
+- Current phase: **1 — Qualification** (IN_PROGRESS; owner authorized Q01 on 2026-12-08; no exit approved).
+- Active work: owner-authorized independent Q04 qualification and S01 worker foundation; Q01 remains BLOCKED for live integration. P00 remains DONE.
+- Next authorized work: bounded non-frontend foundations under the owner's autonomous-work instruction; preserve phase and live integration gates.
+- Last checked Git state: `chore/Q01-provider-qualification` at `b7ee2e793e7d0259c79061db87cc29c845ee031b`, with Q01 working changes and three unrelated untracked UI/UX fixtures preserved. `origin/main` was fetched and matched that HEAD at task entry.
 - Application baseline: four application directories, shared packages, infra, evals and system tests were placeholder-only. Reference API mock is synthetic, not product implementation.
-- Product delivery: 0 of 14 non-optional Phase 5 packages verified; optional I14 not selected. Overall: 1/30 packages DONE (P00); 1/9 phase exits and 0/7 release gates recorded as passed. Counts are unweighted package counts, not percentage of engineering effort or readiness.
+- Product delivery: 0 of 14 non-optional Phase 5 packages verified; optional I14 not selected. Overall: 2/30 packages DONE (P00, P02); 1/9 phase exits and 0/7 release gates recorded as passed. Counts are unweighted package counts, not percentage of engineering effort or readiness.
 
 ## 2. Mandatory update and resume protocol
 
@@ -50,12 +50,12 @@ IDs and phases match `IMPLEMENTATION_PLAN.md`; consult that plan for full scope,
 | ID | Phase | State | Evidence / next note |
 |---|---|---|---|
 | P00 | 0 | DONE | Owner-approved Phase 0 closure; evidence and accepted limits in CP-005 |
-| Q01 | 1 | TODO | — |
+| Q01 | 1 | BLOCKED | Nemotron provisional only; offline Recovery edit feasibility and remaining gates in CP-015 |
 | Q02 | 1 | TODO | — |
 | Q03 | 1 | TODO | — |
-| Q04 | 1 | TODO | — |
-| P02 | 2 | TODO | — |
-| S01 | 3 | TODO | — |
+| Q04 | 1 | BLOCKED | Windows and Mac partial; Linux and integration remain pending |
+| P02 | 2 | DONE | Owner approved backlog; phase exit remains pending |
+| S01 | 3 | IN_PROGRESS | Worker pure health foundation; full prerequisites pending |
 | S02 | 3 | TODO | — |
 | S03 | 3 | TODO | — |
 | T01 | 4 | TODO | — |
@@ -120,6 +120,12 @@ Historical file: `../reference/api/validation.R1.txt` (reported present). Do not
 Decision log: existing R1 decisions remain authoritative. No new architecture or technology approval recorded here. For new decisions record date, ID, proposed/approved/rejected status, owner, rationale, affected requirements/packages and source/ADR link. Do not rewrite R1 from this log.
 
 ## 7. Checkpoints and handover
+
+### CP-017-S01 ? Separated worker foundation (2026-12-08)
+
+- Owner accepted the worker health foundation and requested separate Q01 and S01 branch boundaries. Worktree `../Libotix-S01` uses `feat/s01-worker-foundation` at base `b7ee2e7`; three worker source/test files were moved from the Q01 checkout without overwrites and their displayed SHA-256 hashes matched. `python -B -m unittest discover -s apps/investigation-worker/tests -q` PASS (4) in this worktree. This is pure logic; no running component or qualified integration is claimed.
+- Q04 remains BLOCKED: WSL enumeration returned E_ACCESSDENIED, Docker daemon unavailable, project runtime pins and lockfiles absent, PostgreSQL and private artifact storage compatibility and free CI entitlement unverified. `python -B -m pip check` reported existing global easyocr missing torchvision. No dependencies were installed. Full S01 prerequisites remain unmet. Q01 evidence and authoritative progress checkpoints remain in the separate Q01 checkout; reconcile this progress file with that branch before integration. No commits, pushes, PRs, frontend work or live execution.
+
 
 ### CP-006 — Phase 0 publication review (2026-12-08)
 
