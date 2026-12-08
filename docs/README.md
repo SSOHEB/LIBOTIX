@@ -18,6 +18,8 @@ Read [R1 governing decisions](RECONCILED_BASELINE_R1.md) first. It supersedes co
 
 ## Artifact navigation
 
+- [P02 D1–D8 decision record](P02_JOINT_REVIEW_D1_D8.md): owner-approved planning direction and outstanding verification conditions.
+- [Q02 hosting feasibility](Q02_HOSTING_PLATFORM_FEASIBILITY.md): historical OCI analysis and partial local-delivery qualification evidence.
 - [Secrets management](SECRETS_MANAGEMENT.md): Q01 credential handling, publication safeguards and remaining qualification limits.
 - `../reference/api/contracts/` and `../reference/api/schemas/`: authoritative R1 wire contracts; original embedded examples may be historical. `../reference/api/docs/` contains the original traceability mappings and access matrix.
 - `../reference/ai/prompts/`: proposed role prompts; read R1 for controlling semantics. Evaluation authoring records, labels, splits and fixture qualification records are in the separate evaluator-private bundle, not this repo.
