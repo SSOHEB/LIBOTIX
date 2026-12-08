@@ -7,7 +7,7 @@ Last recorded baseline: 2026-12-07 (owner-supplied repository inventory and subs
 - Current phase: **1 — Qualification** (IN_PROGRESS; owner authorized Q01 on 2026-12-08; no exit approved).
 - Active work: owner froze frontend work and authorized reconciliation and non-frontend S01 foundations; Q01 remains BLOCKED for live integration. P00 remains DONE.
 - Next authorized work: coordinate the common Python application stack and API/database integration with Developer B, then complete S01 acceptance and review; S02 remains gated on S01.
-- Last checked Git state: `feat/s01-reconciled` based on `5a4c3d3`; reviewable changes are local and uncommitted at CP-035. Original frontend, worker and Q01 worktrees remain separate and preserved.
+- Last checked Git state: `feat/s01-reconciled` at implementation commit `731353f`, published to `origin/feat/s01-reconciled`; `origin/main` remains at `ff30a38`, and the worktree was clean at CP-036. Original frontend, worker and Q01 worktrees remain separate and preserved.
 - Application baseline: the frontend is a frozen synthetic shell; worker and disabled supervisor foundations are packaged and unit-tested; the API implementation and cross-component path are absent. Reference API mock is synthetic.
 - Product delivery: 0 of 14 non-optional Phase 5 packages verified; optional I14 not selected. Overall: 2/30 packages DONE (P00, P02); 1/9 phase exits and 0/7 release gates recorded as passed. Counts are unweighted package counts, not percentage of engineering effort or readiness.
 
@@ -120,6 +120,12 @@ Historical file: `../reference/api/validation.R1.txt` (reported present). Do not
 Decision log: existing R1 decisions remain authoritative. No new architecture or technology approval recorded here. For new decisions record date, ID, proposed/approved/rejected status, owner, rationale, affected requirements/packages and source/ADR link. Do not rewrite R1 from this log.
 
 ## 7. Checkpoints and handover
+
+### CP-036 — Publish reconciled S01 review branch (2026-12-08)
+
+- Owner authorized local commits and publication of the reconciled S01 branch after full diff review. Created `731353fadb3f64498459e12d92395456cb90c13f` (`feat(s01): reconcile packageable local foundations`), containing the 57 reviewed S01 paths. Pushed successfully to `origin/feat/s01-reconciled`; remote and local branch heads matched. `origin/main` remained `ff30a3859c0053ee434353a7f0b6dd4092ae82b8`, the branch base; main was not changed. No S01 PR was opened or merged; owner review link: `https://github.com/SSOHEB/LIBOTIX/tree/feat/s01-reconciled`.
+- S01 remains IN_PROGRESS, not complete. The API service and API packaging, joint Python application lock/version decision with Developer B, native macOS/Linux compatibility, cross-component service readiness, CI application checks and qualified supervisor boundary remain outstanding. Q01 stays BLOCKED for live integration; Q02 and Q03 remain unqualified. S02 remains TODO and is not eligible before S01 acceptance.
+- At this checkpoint the original Q01, frontend and worker worktrees remain preserved. No provider calls, target-repository execution, deployment, merge or frontend design change occurred. A whitespace-only cleanup was made after final staged review found one trailing-space issue; the frozen UI behavior and appearance were not changed.
 
 ### CP-035 — S01 packaging and review preparation (2026-12-08)
 
