@@ -1,0 +1,4 @@
+# Shared by the installable worker and disabled supervisor packages.
+# The single universal wheel is pinned and hash-verified.
+setuptools==84.2.1 \
+    --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2

@@ -8,6 +8,14 @@ Use `RECONCILED_BASELINE_R1.md`, `IMPLEMENTATION_GATES.md`, `README.md` (documen
 
 ## 2. Planning method
 
+### Owner amendment: local delivery milestone (2026-12-08)
+
+The immediate milestone is a complete functional prototype hosted locally at zero additional expenditure. This amendment preserves R1, the original phase numbers, work-package IDs, dependencies, contracts and core safety requirements. Cloud provisioning, production scaling, additional platform certification and production-specific release qualification are deferred; deferred obligations remain open and are not passes.
+
+For this milestone Q02 investigates approved local infrastructure feasibility and the cost envelope before Q03; OCI-specific qualification remains required before any OCI deployment. Q03 still requires an actually qualified separate execution trust boundary before any target-repository code runs. Q01 remains blocked for live model integration until provider qualification passes. Q04 retains its full acceptance criteria; the owner permits independently testable non-frontend S01 slices using the tested Windows Python 3.14.11 candidate while cross-platform and integration evidence is incomplete. This is an execution exception for those slices, not a Q04 pass, a phase exit or permission to enable live integrations. Record remaining prerequisites and evidence in `PROGRESS.md`.
+
+Use the existing P02 backlog and preserve component ownership. The supervisor stays disabled for target code until Q03 qualifies it. Independent evaluation, PostgreSQL, durable jobs and private artifact custody remain required for the functional local prototype. Stop immediately before frontend implementation for the owner's UI/UX direction.
+
 Use risk-first qualification, a thin running end-to-end slice, test-first changes, small reviewable increments and continuously verified integration. The task IDs below are proposed work packages, not mandatory one-session sizes; split a package into bounded tasks (e.g. I06.a) before assigning it to Codex. Each child inherits its parent's acceptance obligations; do not mark parent complete until all required children pass. Keep this plan stable and track execution evidence in `PROGRESS.md` when created. Do not invent calendar estimates before qualification. 
 
 Planning can be approved now without pretending Phase 1 passed. Phase 1 and Phase 2 retain their gate order for progression. If external qualification is blocked, owner may authorize independent offline tasks explicitly under the existing gates; record the dependency and do not claim the blocked phase or live acceptance passed. Never run untrusted target code outside qualified CT-06. Testing begins with the first change, not only Phase 4. Phase 4 formalizes upcoming slice tests/evals.
