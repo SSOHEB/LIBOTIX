@@ -1,0 +1,14 @@
+{
+  "identities": [
+    {
+      "name": "libotix-local-dev",
+      "credentials": [
+        {
+          "accessKey": "replace-with-local-s3-access-key",
+          "secretKey": "replace-with-local-s3-secret-key"
+        }
+      ],
+      "actions": ["Read", "Write", "List", "Tagging", "Admin"]
+    }
+  ]
+}
