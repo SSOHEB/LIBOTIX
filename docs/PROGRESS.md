@@ -121,6 +121,21 @@ Decision log: existing R1 decisions remain authoritative. No new architecture or
 
 ## 7. Checkpoints and handover
 
+### CP-020 — Q04 trusted CI and branch integration preparation (2026-12-08)
+
+- Owner clarified that no qualified Linux execution supervisor currently exists and distinguished Q04 trusted toolchain tests from Q03 target-code isolation; Q03 retains its Q02 dependency and remains unqualified. No retry or workaround of the automatic WSL execution rejection and no CI workflow run occurred.
+- GitHub documentation confirms standard hosted runner compute is free for public repositories and recommends minimum token permissions and full-SHA action pinning. Prior authenticated checks established this repository is public and Actions enabled; `gh api users/SSOHEB/settings/billing/usage/summary` returned nonzero and no billing values were displayed. Actual billing controls, spending limits, workflow eligibility and hosted run remain UNVERIFIED.
+- Prepared a manual-only, five-minute Ubuntu 24.04 draft at `.runtime/q04-trusted-ci-draft.yml` and staged an exact hash-matched copy in `../Libotix-Q04-CI/.github/workflows/q04-trusted-ci.yml` on `chore/q04-trusted-ci-smoke`. It checks out fixed reviewed main SHA `7c45e55f4b2970270301e4fca3fed39ffc752112` using upstream `actions/checkout` commit `de0fac2e4500dabe0009e67214ff5f5447ce83dd`, with contents-read permissions and credential persistence disabled, then reports Python and parses two existing JSON contract files using Python standard library. No provider credentials, target-repository code, dependency installation, artifact upload, automatic trigger or third-party service is specified. This is a narrowly scoped runner/JSON-syntax smoke test, not worker/supervisor compatibility, contract validation, Q03 sandbox qualification or a full CI suite. Draft YAML structure and JSON parsing of byte-identical main files passed on Windows; Ubuntu run NOT_RUN and requires explicit owner execution approval and publication of the workflow.
+- Reviewed merged Developer B macOS record: it reports Python 3.12.4, Node 22.23.5, PostgreSQL 16.16 and SeaweedFS ARM64 synthetic checks, plus a Spectral error and 87 npm audit advisories. Those results are contributor-reported and need joint dependency/security review; current Windows candidate uses Python 3.13.14 and different library versions. Ignored Windows-specific hash lock is not promoted as a project lock; Linux/Arm wheels, licenses, vulnerability review and shared version agreement remain outstanding.
+- Preserved original Q01 and S01 worktrees. Prepared `integration/q01-main` in `../Libotix-Q01-integrated`, an uncommitted merge of Q01 commit `8550757` and `origin/main` `7c45e55`, retaining CP-019 and Developer B historical checkpoints; staged changes pass `git diff --cached --check`. Prepared `integration/s01-main` in `../Libotix-S01-integrated` from the same main; copied the accepted worker files and verified identical SHA-256 values, retained the S01 checkpoint and current progress summary. Neither integration is committed or pushed. `git diff --check` PASS in both; actual Q01/S01 branch heads remain unchanged pending owner-authorized commit and review. Q01, Q04 and Q03 remain BLOCKED/NOT QUALIFIED; no frontend work.
+
+### CP-019 — Q04 reproducibility and Developer B PR merge (2026-12-08)
+
+- Owner approved the isolated dependency installation, read-only GitHub checks, local Q01 evidence commit and resolution/merge of Developer B PR #1. Candidate Windows Python 3.13.14 lock `.runtime/q04-windows-python313.lock` and its wheelhouse were used for a fresh, offline, hash-enforced install into `.runtime/q04-verify-venv`; install PASS, `pip check` PASS, six reference mock tests PASS and 40 Q01 unit tests PASS. Candidate lock and environments are ignored, Windows-only and not yet coordinated or adopted as release tooling. No global Python packages changed.
+- GitHub reported repository public, Actions enabled and default workflow permissions read; official GitHub documentation says standard hosted runners are free for public repositories. Actual billing controls and a live CI run remain UNVERIFIED. Developer B's PR #1 contained contributor-reported macOS ARM64, PostgreSQL and S3 smoke evidence plus `scripts/verify.sh` changes. Its `docs/PROGRESS.md` conflict was locally reconciled by preserving main's Phase 0 closure and the three older contributor checkpoints; the old qualification report was labeled historical. No CI checks were reported; the owner approved the merge with that limitation. PR head `00c092a7fa4e700f419dadccc06b749ff52efbee` was merged into `main` as `7c45e55f4b2970270301e4fca3fed39ffc752112`; `gh pr view` confirmed MERGED and `git fetch origin main` refreshed the remote tracking reference. Contributor results were not independently reproduced.
+- `chore/Q01-provider-qualification` was committed locally as `8550757` after staged whitespace and limited credential-indicator checks; it was not pushed. `feat/s01-worker-foundation` and the Q01 checkout remain separate, based on the earlier main and requiring progress reconciliation with the newly merged PR. Q01 remains BLOCKED; Q04 remains BLOCKED on Linux-compatible pinned reproducibility, qualified test boundary, Windows/other target integration and storage evidence, CI run and outstanding security findings. GitHub Actions settings and external systems were not modified.
+- Automatic approval review rejected running repository worker tests directly in Ubuntu WSL, citing the unqualified Execution Supervisor boundary. No workaround or indirect execution was attempted. WSL kernel availability was checked read-only; Ubuntu Python 3.14.4 was observed. Docker Linux engine remained unavailable. No frontend implementation, application deployment or live provider inference.
+
 ### CP-018 — Q04 isolated toolchain and Linux availability (2026-12-08)
 
 - Owner approved installing approved-stack dependencies into a project-local isolated environment. Created ignored `.runtime/q04-venv` with Python 3.13.14, bootstrapped bundled pip, and installed exact candidate top-level worker/supervisor dependencies listed in ignored `.runtime/q04-requirements.in`. `pip check` PASS; isolated FastAPI in-process synthetic test and a two-node LangGraph synthetic graph PASS; isolated reference mock tests PASS (6). The pre-install standard-library worker tests also PASS (4). No project code or production service was implemented. LangGraph brought a LangSmith library dependency; the synthetic graph was run with tracing disabled and no hosted service used.
@@ -288,6 +303,48 @@ Decision log: existing R1 decisions remain authoritative. No new architecture or
 - Subsequent prepared artifacts: CONVENTIONS.md, SECURITY.md, IMPLEMENTATION_PLAN.md; current placement and approval need confirmation. No application code reported.
 - Verification: historical structural/mock results above; no fresh commands executed in creating this progress file.
 - Open items: B01–B06; next proposed action in §1. No authorization for product implementation.
+
+### Developer B Q04 historical checkpoints
+
+The following observations were recorded against revision 8e91af9 and describe the project state at that time. Current owner-approved Phase 0 closure and current work-package states above take precedence over historical open-item statements. The owner/Developer B decision to defer Node/npm audit and lockfile disposition is recorded in CP-B003 and the Mac qualification record.
+
+### CP-B001 — Developer B MacBook ARM64 Q04 toolchain qualification (2026-12-08T13:05+05:30)
+
+- Phase/package/owner authorization: Phase 1 / `Q04` (authorized independently while Phase 0 closure remains pending; `CONVENTIONS.md`, `SECURITY.md`, `IMPLEMENTATION_PLAN.md` approved 2026-12-08).
+- Event: task checkpoint (`Q04`: `TODO` -> `IN_PROGRESS` / **PARTIALLY QUALIFIED**).
+- Git state & branch: `upstream` (`SSOHEB/LIBOTIX.git`) configured; branch `chore/Q04-mac-toolchain-qualification` created from `upstream/main` (`8e91af9b4ca7d21386df639bfb838d6ca2829d0e`); `origin` = `MohdGhouse04/LIBOTIX.git`.
+- Actual repo changes: `docs/Q04_MAC_TOOLCHAIN_QUALIFICATION.md`, `docs/PROGRESS.md` (gitignored `.venv/` and `.local/node22/` kept local only; `reference/api/package-lock.json` not committed pending audit/version review).
+- Commands & outcomes: `.venv/bin/python reference/api/tests/validate_contracts.py` (PASS, 1,215 validations); `.venv/bin/python -m pytest -v reference/api/tests/test_mock.py` (PASS, 6/6); `source .venv/bin/activate && sh scripts/verify.sh` (PASS); `openapi-spec-validator` (PASS); `npm run async:validate` & `npm run types` under Node `22.23.5` (PASS); `npm run lint` (FAIL, `openapi.yaml:6185:35` `array-items`); `pip-audit` (PASS, 0 CVEs); `npm audit` (87 advisories); PostgreSQL `16.16` `libotix_dev` commit/rollback/`SKIP LOCKED` (PASS); Docker `linux/arm64` `alpine:3.21` & `postgres:16` (PASS); GitHub public repo visibility check (HTTP 200 `public`).
+- Open items & blockers: `B01`–`B03` confirmed still absent on `upstream/main` (`8e91af9`); `B04` formal Phase 0 closure pending; `B05` (`Q01`–`Q03`, pinned lockfile agreement with A, `npm` audit/Spectral disposition, live SeaweedFS S3 container check, owner CI `$0` settings confirmation); `B06`.
+- Next proposed task: Agree pinned lockfiles & `reference/api` lint/audit resolution with Developer A/owner, complete `Q04` remaining S3/CI checks or await owner Phase 0/Phase 1/Phase 2 progression decision.
+
+### CP-B002 — Developer B Q04 continuation: SeaweedFS S3 smoke test, full tool checks & PR preparation (2026-12-08T16:15+05:30)
+
+- Phase/package/owner authorization: Phase 1 / `Q04` (owner authorization to complete Q04 toolchain qualification while Phase 0 formal closure remains pending).
+- Event: task checkpoint (`Q04` remains `IN_PROGRESS` / **PARTIALLY QUALIFIED**; ready for owner/Developer A review PR).
+- Git state & branch: `git fetch upstream` confirmed `upstream/main` unchanged at `8e91af9b4ca7d21386df639bfb838d6ca2829d0e`; `B01`–`B03` paths still absent on `upstream/main`; branch `chore/Q04-mac-toolchain-qualification`.
+- Actual repo changes: `docs/Q04_MAC_TOOLCHAIN_QUALIFICATION.md`, `docs/PROGRESS.md` (no application code, contracts, or lockfiles modified).
+- Commands & outcomes:
+  - `.venv/bin/pip check` (PASS, no broken requirements) & `.venv/bin/alembic --version` (`alembic 1.20.1`).
+  - `.venv/bin/ruff format --check reference/api` (tool works; 3 pre-existing unformatted files), `.venv/bin/ruff check reference/api` (7 pre-existing findings), `.venv/bin/pyright` (2 pre-existing errors in `mock/app.py:77`), `.venv/bin/pip-audit` (PASS, 0 CVEs).
+  - `.venv/bin/python reference/api/tests/validate_contracts.py` (PASS, 1,215 validations), `.venv/bin/python -m pytest -q reference/api/tests/test_mock.py` (PASS, 6/6 in `0.42s`), `.venv/bin/openapi-spec-validator` (PASS), `source .venv/bin/activate && sh scripts/verify.sh && zsh scripts/verify.sh` (PASS).
+  - `npm run async:validate` (PASS), `npm run types` (PASS in `84.1ms`; generated output cleaned up), `npm run lint` (FAIL, `openapi.yaml:6185:35` `array-items`), scratch `npm audit` (`87 vulnerabilities`: 4 low, 54 moderate, 19 high, 10 critical across 1,652 packages).
+  - PostgreSQL `16.16` `libotix_dev` connectivity verified via `SQLAlchemy 2.1.10` + `psycopg 3.3.9`.
+  - Docker `chrislusf/seaweedfs@sha256:ac75168c58bd25cb9a01ae7e41647373c53a20894ed5696f3aa2d17f12a29e6f` (`30GB 4.57 linux arm64`) live S3 smoke test (PASS: bucket create, PUT, HEAD, GET + SHA-256 verify, DELETE, 404 verify; container cleaned up).
+  - `api.github.com/repos/SSOHEB/LIBOTIX/{pulls,actions/workflows}` (`pulls`: `[]`, `workflows`: `total_count: 0`).
+- Open items & blockers: `B01`–`B03` (absent on `upstream/main` `8e91af9`), `B04` (formal Phase 0 closure pending), `B05` (`Q01`–`Q03`, pinned lockfiles with A, `npm` audit/Spectral disposition, owner CI `$0` settings confirmation), `B06`.
+- Next proposed task: Push branch to `origin` and open PR to `SSOHEB/LIBOTIX:main`; await owner/Developer A review and Phase 0 / `Q01`–`Q03` / Phase 2 direction.
+
+### CP-B003 — Fix `scripts/verify.sh` Python lookup & record Node/npm deferral (2026-12-08T19:30+05:30)
+
+- Phase/package/owner authorization: Phase 1 / `Q04` (cross-platform verification script compatibility; user approved keeping Node `22.23.5` and `reference/api/package.json` unchanged).
+- Event: task checkpoint (`Q04` remains `IN_PROGRESS` / **PARTIALLY QUALIFIED**).
+- Actual repo changes: `scripts/verify.sh`, `docs/Q04_MAC_TOOLCHAIN_QUALIFICATION.md`, `docs/PROGRESS.md` (contract `reference/api/contracts/openapi.yaml` and `reference/api/package.json` left unchanged per `AGENTS.md` / user decision).
+- Commands & outcomes:
+  - Failing probe before fix: `sh scripts/verify.sh` without `.venv` active → `FAIL` (`/opt/homebrew/Caskroom/miniconda/base/bin/python: No module named pytest`).
+  - Verification after fix: `sh scripts/verify.sh`, `bash scripts/verify.sh`, `zsh scripts/verify.sh`, `env -i PATH="/usr/bin:/bin" sh scripts/verify.sh`, and `source .venv/bin/activate && sh scripts/verify.sh` → all `PASS` (`1,215` validations + `6/6` synthetic mock tests).
+- Open items & blockers: `B01`–`B04`, `B05` (`Q01`–`Q03`, pinned lockfiles with A, deferred `reference/api` Spectral/`npm audit`/lockfile PR, owner CI `$0` check, Windows `verify.ps1` parity), `B06`; PR submission to `SSOHEB/LIBOTIX:main` blocked locally only by absent `gh` CLI and Chrome DevTools connection (`DevToolsActivePort` missing).
+- Next proposed task: Push commit #4 to `origin` and open PR to `SSOHEB/LIBOTIX:main` via GitHub web UI (or Chrome once remote debugging is enabled).
 
 ### Checkpoint template (append a new entry; do not overwrite history)
 
