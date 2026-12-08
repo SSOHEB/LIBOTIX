@@ -132,6 +132,7 @@ blob-report/
 *.sqlite3-wal
 *.sqlite3-shm
 *.dump
+*.dmp
 *.core
 /pgdata/
 /postgres-data/
@@ -177,6 +178,10 @@ docker-compose.local.yml
 /.codex/.env
 /.mcp.local.json
 /.claude/settings.local.json
+# Held-out upstream evaluation fixtures remain local and are not publication material.
+/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json
+/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json
+/.agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json
 # Track AGENTS.md, shared .codex/config.toml, agent TOML and .agents/skills/.
 # Shared MCP config must use environment references rather than literal secrets.
 
