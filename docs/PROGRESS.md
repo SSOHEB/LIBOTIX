@@ -95,6 +95,17 @@ These are historical reports from the owner-supplied Codex inventory, not checks
 | `apps/api` + `tests/integration/test_s03_walking_skeleton.py` (`pytest` on disposable PG `16.16` `libotix_disposable_*`, `Python 3.12.4`) | Executed in `CP-B010` (`28 passed`) | Dev B `S01`–`S03` unit, disposable-DB guard, Alembic redirection protection & real PostgreSQL 16 Alembic/`SKIP LOCKED`/control-plane tests; synthetic `ArtifactStore` & `MockTransport` where `boto3`/live GitHub unavailable |
 | `apps/api` static checks (`ruff check`, `ruff format --check`, `pyright`) | Executed in `CP-B010` | Lint, formatting, and standard static type checking on Developer B code |
 | Live `boto3` -> SeaweedFS, Python `3.14.11` matrix, `Q01` LLM, `Q03` Linux/`gVisor` | NOT_RUN / BLOCKED | `boto3` & `Python 3.14.11` absent locally; `Q01` & `Q03` remain disabled |
+
+| `sh scripts/verify.sh` (`chore/b-Q02-hosting-feasibility`, base `ff30a38`) | PASS (2026-12-08): 69 HTTP ops, 1,215 validations, 6/6 synthetic mock tests in `0.43s` | Structural & synthetic mock only |
+| `.venv/bin/python reference/infrastructure/policy/capacity.py` (base `ff30a38`) | PASS (2026-12-08): `base` within limits (`1,488 OCPU-h`, `8,928 GB-h`, `150 GB` block, `14 GB` obj); `high`/`spike` fail limits; `account_checks_recorded: false` | Offline design arithmetic only |
+| Local `PostgreSQL 16.16` `pg_dump -Fc` / `pg_restore` / `openssl enc -aes-256-cbc` / `SHOW ssl` (`127.0.0.1:5432/libotix_dev`) | PASS dump/restore (`0.981s`/`0.582s`) & AES-256-CBC roundtrip (`18.7 ms`, SHA-256 match); `ssl=off` locally (`NF-07` requires TLS in deployment) | Local Mac dev DB only |
+| Local TLS 1.3 Nginx `linux/arm64` reverse proxy → Uvicorn (`127.0.0.1:18446`) | PASS (2026-12-08): SSE `200` (`15.3 ms`, `Last-Event-ID: 2` → `id: 3, 4`); mock webhook `POST` `202` (`2.3 ms`, `< 10s`) | Local container proxy + synthetic mock only |
+| Bounded live DNS + TLS 1.3 + ACME directory (`2026-12-08T15:36:19Z`) | PASS: `api.github.com` (`200`), `github.com` (`302`), `pypi.org` (`200`), `acme-v02.api.letsencrypt.org/directory` (`200`, `shortlived` profile active) | Read-only outbound reachability only |
+| GitHub Actions public repo API (`SSOHEB/LIBOTIX`) | Verified `2` active workflows (`q04-trusted-ci.yml`, `secret-indicators.yml`) & `3` `success` runs (`48092900119`, `48092845292`, `48090890146`) | Public runner execution observed; billing/`$0` cap owner-only |
+| Docker Desktop `29.9.3` (`Linux 7.0.14-linuxkit`, `CgroupVersion=2`, `runc`-only) | Multi-arch `linux/arm64` & `linux/amd64` `alpine:3.21` verified; `runsc` absent | Dev compatibility & `Q03` handoff only; **not** `CT-06` qualification |
+| Docker Compose `v5.7.0` local stack (`postgres:16` + `chrislusf/seaweedfs:latest` `linux/arm64`) | PASS (2026-12-08): both containers `Healthy` (`2.2s`/`4.7s`), PG16 SQL & SeaweedFS S3 PUT/HEAD/GET+SHA-256/DELETE verified | Local Compose dev integration only (`boto3` install pending `S01`; **not** `CT-06`) |
+| OCI account check (`~/.oci`, `which oci`, `OCI_*` env, Chrome DevTools) | DEFERRED (2026-12-08): cloud provisioning deferred per consolidated P02 direction; historical check recorded `OCI_CONFIG_DIR_ABSENT` / `OCI_CLI_ABSENT` | Deferred, **NOT PASSED** |
+| OCI provider OS/kernel & billing docs (`docs.oracle.com`, `ubuntu.com`) | Desk-checked (`2026-12-08`): OL 8/9 UEK (`5.15`/`6.12`) & Ubuntu `linux-oracle` (`>= 5.15`), paravirtualized networking only; OCI Budgets = alerts only (not hard spending cap) | Public documentation only (not account evidence) |
 | Application, actual provider, sandbox, performance, security, recovery, deployment | NOT_RUN / no qualifying evidence recorded | All mandatory live gates pending |
 
 Historical file: `../reference/api/validation.R1.txt` (reported present). Do not fabricate missing reports. Add new runs below or reference them from checkpoints; retain prior results when superseded.
@@ -117,10 +128,12 @@ Historical file: `../reference/api/validation.R1.txt` (reported present). Do not
 | B02 | REVIEW | `../reference/infrastructure/policy/` restored with source-entry hashes; policies are proposed and unqualified | Owner reviews provenance and suitability; actual infrastructure qualification remains Q01–Q04 |
 | B03 | RESOLVED | Owner accepted missing historical provenance records and stakeholder report as non-blocking; historical authenticity remains unverified | Preserve limitations in source-integrity audit; reopen if implementation-critical gaps emerge |
 | B04 | RESOLVED | Owner approved conventions, security, implementation plan and conditional Phase 0 closure; files and links exist | Phase 1 begins only with an owner-selected bounded qualification task |
-| B05 | OPEN | Real free provider/host, execution isolation and toolchain not qualified | Q01–Q04 evidence; do not claim live acceptance |
+| B05 | OPEN | Local `Q02` `PostgreSQL 16` + `SeaweedFS` verified (`boto3` install pending `S01`); cloud OCI/ingress **DEFERRED (NOT PASSED)**; `Q01` (`PR #3` Draft), `Q03` separate Linux/`gVisor` sandbox (`Dev A`), and shared `Q04` dependency pins pending before full local integration | Close `Q04`/`P02` pins, implement `S01`–`S03`, qualify `Q03` & `Q01`; do not mark deferred cloud items passed |
 | B06 | OPEN | No actual app/test harness yet; evaluator separation to verify | S01–S03/T01 and later evidence; private materials outside solver context |
 
-Decision log: existing R1 decisions remain authoritative. No new architecture or technology approval recorded here. For new decisions record date, ID, proposed/approved/rejected status, owner, rationale, affected requirements/packages and source/ADR link. Do not rewrite R1 from this log.
+Decision log: existing R1 decisions remain authoritative. Record new decisions with owner, scope, rationale and traceable source. Do not rewrite R1 from this log.
+- `2026-12-08` / `DEC-P02-B01` (**OWNER-REVIEWED PLANNING DIRECTION** in tracked [P02_JOINT_REVIEW_D1_D8.md](P02_JOINT_REVIEW_D1_D8.md) §6): Owner accepted P02 local-delivery planning direction, A/B ownership split, `PostgreSQL 16`, private `SeaweedFS` S3-compatible storage, and `boto3` under Developer B ownership (`CT-02`/`CT-04`/`CT-05`/local infra), preferred candidate `Python 3.14.11` (pending verification), `Node 22` LTS (conditional), and Developer A `Q03` Linux/`gVisor` ownership (`CT-06`), while **explicitly deferring OCI/cloud provisioning and production-scale capacity (DEFERRED, NOT PASSED)**. This planning decision does **not** pass technical qualification, security, or phase gates.
+- The traceable owner approval for D1–D8 is the [owner comment on PR #4](https://github.com/SSOHEB/LIBOTIX/pull/4#issuecomment-7530804416). The contributor-authored consolidated document records the planning decisions; tracking it alone does not prove their provenance. Technical qualification remains pending.
 
 ## 7. Checkpoints and handover
 
@@ -520,6 +533,63 @@ The following observations were recorded against revision 8e91af9 and describe t
 - Actual repo changes: `apps/api/migrations/env.py`, `apps/api/tests/disposable_db.py`, `apps/api/tests/test_disposable_db_safety.py`, `apps/api/tests/test_s02_persistence_and_queue.py`, `apps/api/tests/test_s03_control_plane.py`, `tests/integration/test_s03_walking_skeleton.py`, `docs/PROGRESS.md` (zero Developer A files, `reference/api` contracts, or PR `#4` files modified).
 - Compatibility & `NOT RUN`: `Python 3.14.11` (`python3.14 not found` locally) and live `boto3` / `Q01` / `Q03` remain `NOT RUN`.
 
+### CP-B004 — Developer B Q02 hosting and platform feasibility (2026-12-08T21:15+05:30)
+
+- Phase/package/owner authorization: Phase 1 / `Q02` (owner closed Phase 0 and authorized Q02 external account verification, bounded zero-cost network probes, commit, push, and draft PR).
+- Event: task checkpoint (`Q02`: `TODO` -> `IN_PROGRESS` / **PARTIALLY QUALIFIED / BLOCKED**).
+- Git state & branch: `origin` = `MohdGhouse04/LIBOTIX.git`, `upstream` = `SSOHEB/LIBOTIX.git` (default `main`); PR `#1` (`Q04`) merged at `7c45e55`, PR `#2` (`q04-trusted-ci.yml`) merged at `ff30a3859c0053ee434353a7f0b6dd4092ae82b8`; branch `chore/b-Q02-hosting-feasibility` fast-forwarded to `upstream/main` (`ff30a38`).
+- Actual repo changes: `docs/Q02_HOSTING_PLATFORM_FEASIBILITY.md`, `docs/PROGRESS.md` (preserving all owner and Developer A entries).
+- Commands & outcomes:
+  - `git fetch upstream` & `git merge --ff-only upstream/main` → synchronized cleanly to `ff30a38`.
+  - `test -d ~/.oci` / `which oci tofu terraform` / `env | grep -i '^OCI_'` → absent locally (cannot access/verify OCI tenancy without owner-provided account access).
+  - `curl -sS https://api.github.com/repos/SSOHEB/LIBOTIX/{actions/workflows,actions/runs}` → `2` active workflows (`q04-trusted-ci.yml`, `secret-indicators.yml`), `3` `success` runs (`48092900119`, `48092845292`, `48090890146`).
+  - `.venv/bin/python reference/infrastructure/policy/capacity.py` → `PASS` (`base` fits, `high`/`spike` exceed; `account_checks_recorded: false`).
+  - `sh scripts/verify.sh` → `PASS` (`1,215` validations, `6/6` mock tests).
+  - Bounded DNS+TLS 1.3+HTTPS probes (`2026-12-08T15:36:19Z`) → `api.github.com` (`200`), `github.com` (`302`), `pypi.org` (`200`), `acme-v02.api.letsencrypt.org/directory` (`200`, `shortlived` profile advertised).
+  - TLS 1.3 Nginx `linux/arm64` reverse proxy (`nginx:alpine` on `127.0.0.1:18446`) → Uvicorn SSE (`200`, `15.3 ms`, `Last-Event-ID: 2` replay) & mock webhook (`202`, `2.3 ms`, `< 10s`); container & certs cleaned up.
+  - Local `PostgreSQL 16.16` `pg_dump -Fc` / `pg_restore` / `openssl enc -aes-256-cbc -pbkdf2` / `SHOW ssl` → `PASS` dump/restore (`0.981s`/`0.582s`) & encrypted roundtrip (`18.7 ms`, SHA-256 match); `ssl=off` locally.
+  - Docker Desktop `29.9.3` (`Linux 7.0.14-linuxkit`, `CgroupVersion=2`, `runc`-only) → multi-arch `linux/arm64` & `linux/amd64` verified (`runsc` absent; not `CT-06`).
+- Blockers & missing approvals: `B05` (no OCI account access/credentials on host, no home-region A1 availability evidence, no owner card-hold/existing-hardware decision, no live port 80/443 or real GitHub webhook delivery, no independent backup hardware, owner CI `$0` cap confirmation).
+- Next proposed task: Commit, push `chore/b-Q02-hosting-feasibility` to `origin`, open draft PR to `SSOHEB/LIBOTIX:main`, and await owner OCI account access / hardware decision and `Q01`/`Q03` coordination.
+
+### CP-B005 — Developer B Q02 OCI account-specific continuation check (2026-12-08T21:25+05:30)
+
+- Phase/package/owner authorization: Phase 1 / `Q02` (owner continuation authorization for OCI account-specific qualification; zero spend, no provisioning, no Q03).
+- Event: blocked (`Q02`: `IN_PROGRESS` -> `BLOCKED` / `BLOCKED — DESIGNATED ACCOUNT ACCESS UNAVAILABLE`).
+- Git state & branch: `git fetch upstream` confirmed `upstream/main` unchanged at `ff30a3859c0053ee434353a7f0b6dd4092ae82b8`; `SSOHEB/LIBOTIX/pulls?state=all` lists PR `#1` (merged `Q04`), PR `#2` (merged `q04-trusted-ci.yml`), PR `#3` (open Draft `Q01`); no Q02 Draft PR exists yet; branch `chore/b-Q02-hosting-feasibility` (`2` commits ahead of `ff30a38`: `5974b1f`, `2c3b644`).
+- Actual repo changes: `docs/Q02_HOSTING_PLATFORM_FEASIBILITY.md`, `docs/PROGRESS.md` (preserving all owner and Developer A entries).
+- Commands & outcomes:
+  - `test -d ~/.oci ...; which oci; env | grep -i '^OCI_'` → `OCI_CONFIG_DIR_ABSENT`, `OCI_CLI_ABSENT`, zero `OCI_*` vars.
+  - Chrome DevTools check (`browser` subagent) → `CHROME_UNAVAILABLE` (`DevToolsActivePort` `ENOENT`).
+  - Public OCI/Ubuntu docs checked (`2026-12-08`): `VM.Standard.A1.Flex` OL 8/9 UEK (`5.15`/`6.12`) and Ubuntu 22.04/24.04 `linux-oracle` (`>= 5.15`) kernels satisfy gVisor `>= 5.6` requirement; A1 requires paravirtualized networking (no SR-IOV); OCI Budgets emit alerts only (not hard caps) — Compartment Quotas + Service Limits + Always Free-only tenancy status required.
+  - Post-edit checks: `git diff --check`, secret/OCID grep, `sh scripts/verify.sh` (see commit #3).
+- Blockers & missing approvals: `B05` (`BLOCKED — DESIGNATED ACCOUNT ACCESS UNAVAILABLE`: missing authenticated `oci` CLI / OCI Console session, home-region A1 capacity, billing/quota/budget console confirmation, card-hold/existing-hardware decision, live port 80/443 & webhook delivery, independent backup hardware, owner CI `$0` cap).
+- Next proposed task: Commit (#3 of max 5), push `chore/b-Q02-hosting-feasibility` to `origin`, and open/update Draft PR against `SSOHEB/LIBOTIX:main`; await owner OCI account access / hardware decision.
+
+### CP-B006 — Developer B Q02 local-delivery documentation reconciliation (2026-12-08T22:45+05:30)
+
+- Phase/package/owner authorization: Phase 1 / `Q02` & Phase 2 / `P02` (consolidated P02 `D1`–`D8` approval for local delivery: `PostgreSQL 16`, `SeaweedFS`, `boto3`, Dev B local infra ownership, cloud OCI deferred; no `S01` implementation started).
+- Event: task checkpoint (`Q02`: `BLOCKED` -> `IN_PROGRESS` / **PARTIALLY QUALIFIED (LOCAL READY / CLOUD DEFERRED)**).
+- Git state & branch: `upstream/main` verified at `ff30a3859c0053ee434353a7f0b6dd4092ae82b8`; `PR #3` (`SSOHEB:integration/q01-main`, `705ce6f`, `30` files) remains open Draft (`0` reviews); no Developer A `S01` branch published on `upstream`; historical `chore/b-Q02-hosting-feasibility` (`5988adf`) preserved untouched; fresh review branch `chore/b-q02-local-delivery` created from `ff30a38` preserving `CP-B004` (`5717d13`) & `CP-B005` (`87dd058`).
+- Actual repo changes: `docs/Q02_HOSTING_PLATFORM_FEASIBILITY.md`, `docs/PROGRESS.md` (preserving all historical OCI evidence and Developer A entries; `docs/P02_JOINT_REVIEW_D1_D8.md` remains untracked locally outside this Q02 PR).
+- Commands & outcomes:
+  - `git fetch upstream` & `git merge-base upstream/main chore/b-Q02-hosting-feasibility` → `ff30a3859c0053ee434353a7f0b6dd4092ae82b8` (zero conflicts).
+  - Prior Compose verification (`2026-12-08`, `Compose v5.7.0`, `postgres:16` + `chrislusf/seaweedfs 4.57` `linux/arm64`) → `Healthy` (`2.2s`/`4.7s`), SQL & S3 PUT/HEAD/GET+SHA-256/DELETE `PASS`; `boto3` approved (`S01` install pending).
+  - Post-edit checks: `git diff --check`, secret/OCID scan, `sh scripts/verify.sh`, `.venv/bin/python reference/infrastructure/policy/capacity.py` (see commit #4).
+- Blockers & remaining items: `B05` (`boto3` + multi-arch Compose digest pins in `S01`; restricted DB roles `SEC-03`, private S3 custody `SEC-09`, and deletion-ledger replay in `S02`/`I15`; `Q03` Linux/`gVisor` owned by Dev A; `Q01` `PR #3` blocked for live LLM; cloud/OCI requirements explicitly **DEFERRED, NOT PASSED**).
+- Next proposed task: Push `chore/b-q02-local-delivery` to `origin`, open Q02 review PR against `SSOHEB/LIBOTIX:main`, and await owner authorization to start `S01`.
+
+### CP-B008 — Address PR #4 review comments & include tracked P02 D1–D8 decision record (2026-12-09T01:25+05:30)
+
+- Phase/package/owner authorization: Phase 1 / `Q02` & Phase 2 / `P02` (PR `#4` `CHANGES_REQUESTED` review `6248217425` from Developer A).
+- Event: task checkpoint (`Q02` remains `IN_PROGRESS` / **PARTIAL — LOCAL INFRASTRUCTURE ONLY / CLOUD DEFERRED**).
+- Review issues resolved:
+  1. Added the contributor-authored consolidated document `docs/P02_JOINT_REVIEW_D1_D8.md` to PR #4. Subsequent owner approval is recorded in the linked PR #4 owner comment; tracking this document alone does not establish owner approval.
+  2. Separated approved P02 planning decisions (`D1`–`D8`), evidenced local checks (`PostgreSQL 16.16`, `SeaweedFS 4.57` `arm64` HTTP smoke, `pg_dump`/`pg_restore`/AES-256-CBC), still-pending technical qualifications (`boto3`, `amd64` digest, `SEC-03` DB roles/`FORCE RLS`/TLS, `SEC-09` private proxy, `R1-06` deletion ledger, Dev A `Q03` Linux/`gVisor`, `Q04` `Python 3.14.11`/lockfiles), and deferred cloud/OCI items (**NOT PASSED**) in both `docs/Q02_HOSTING_PLATFORM_FEASIBILITY.md` and `docs/PROGRESS.md`.
+  3. Clarified explicitly that P02 direction approval is not technical qualification evidence and kept `Q02` partial and `Q03` Developer A-owned.
+- Actual repo changes: `docs/P02_JOINT_REVIEW_D1_D8.md`, `docs/Q02_HOSTING_PLATFORM_FEASIBILITY.md`, `docs/PROGRESS.md` (preserving all original `Q02` IDs, historical OCI blocks, and prior checkpoints).
+- Post-edit checks: `git diff --check`, secret/OCID grep, `sh scripts/verify.sh`, `.venv/bin/python reference/infrastructure/policy/capacity.py`, and `.venv/bin/python scripts/readiness_guard.py --verification-exit 0` (see commit #5 verification).
+
 ### Checkpoint template (append a new entry; do not overwrite history)
 
 ```text
@@ -551,3 +621,7 @@ Research informs the tracking method only. Project status is based on the suppli
 
 - PR #5 head `533e06c3bc08d5f68bee43ff77183aff62614d30` integrated uncommitted in a separate worktree based on main; progress conflicts resolved preserving current status and contributor checkpoints. Reviewed existing disposable database and Alembic guards. Added rejection of maintenance connection query parameters and strict disposable URL/handle equality so URL query parameters cannot redirect ownership verification; added regression for both URL cases before opening a connection.
 - `python -B -m pytest -q apps/api/tests/test_disposable_db_safety.py -k 'not real_postgres and not upgrade_and_downgrade'` PASS (16, 2 deselected) using existing global Python packages; no installs. Actual PostgreSQL upgrade/downgrade/cleanup tests NOT RUN because the Docker engine is inaccessible in this session; Python 3.14 candidate lacks SQLAlchemy, Alembic and psycopg. Common dependency lock and worker/backend interface alignment remain unqualified. No database was opened by these selected tests, no provider/target execution occurred, and Q01/Q03 remain blocked. No push, commit, or change to Developer B's original branch.
+
+### CP-059 - Owner-controlled PR #4 integration review (2026-12-09)
+
+- Owner authorized independent integration of Developer B's changes. PR #4 head `49ba292df6270e6c1cb63fcec4d62b0503a6b2b0`; merged into this worktree without committing, progress conflicts resolved using current main status while preserving the contributor checkpoint history. Cited the owner's PR #4 approval comment, distinguished contributor-authored consolidation from approval provenance, labeled OCI checklist historical and cloud deployment deferred, clarified D7 sequencing, and indexed both documents. Q02 remains partial and qualifications remain unpassed. No push, merge, or change to Developer B's branch.
